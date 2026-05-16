@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Dr. Shivankar's Apps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #4CAF50;
+            --green-light: #80e27e;
+            --green-dark: #0c3b0e;
+            --bg: #f0f2f0;
+            --white: #ffffff;
+            --text: #1a1a1a;
+            --text-muted: #666;
+            --border: #e0e0e0;
+            --radius: 14px;
+            --shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            font-size: 14px;
+        }
+
+        /* ── SCREENS ── */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        /* ══════════════════════════════
+           HOME SCREEN
+        ══════════════════════════════ */
+        #home-screen {
+            padding: 0;
+            background: var(--bg);
+        }
+
+        .home-header {
+            background: var(--white);
+            padding: 32px 24px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .home-header .greeting {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 4px;
+        }
+
+        .home-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .home-header p {
+            margin-top: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .home-body {
+            padding: 24px 16px;
+            flex: 1;
+        }
+
+        .home-body .section-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            padding-left: 4px;
+        }
+
+        .tiles-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .tile-wide {
+            grid-column: 1 / -1;
+        }
+
+        .app-tile {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 22px 16px 20px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .app-tile::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--green);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .app-tile:active {
+            transform: scale(0.97);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+
+        .tile-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #edf7ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .tile-icon i {
+            font-size: 1.1rem;
+            color: var(--green);
+        }
+
+        .tile-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .tile-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .tile-arrow {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            color: #ccc;
+            font-size: 0.75rem;
+        }
+
+        /* ══════════════════════════════
+           SHARED SUB-APP HEADER
+        ══════════════════════════════ */
+        .app-header {
+            background: var(--white);
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.15s;
+        }
+
+        .back-btn:active { background: #f5f5f5; }
+
+        .app-header-info h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .app-header-info span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ══════════════════════════════
+           DOSE CALCULATOR SCREEN
+        ══════════════════════════════ */
+        #calc-screen {
+            background: var(--bg);
+        }
+
+        .calc-body {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .input-section {
+            padding: 20px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .input-section p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 13px 13px 13px 36px;
+            font-size: 0.95rem;
+            font-family: 'DM Sans', sans-serif;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fafafa;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--green);
+            background: var(--white);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 16px;
+            background: var(--green-light);
+            border: none;
+            border-radius: 8px;
+            color: var(--green-dark);
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .calculate-btn:hover { opacity: 0.9; }
+
+        /* Results */
+        #results-area {
+            display: none;
+            padding-bottom: 40px;
+        }
+
+        .category-card {
+            background: var(--white);
+            margin: 12px 14px 0;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+            overflow: hidden;
+        }
+
+        .category-header {
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: var(--white);
+        }
+
+        .category-title {
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.95rem;
+        }
+
+        .category-title i { color: var(--green); }
+
+        .category-content {
+            padding: 0 14px 14px;
+            border-top: 1px solid #f0f0f0;
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .med-item { margin-top: 16px; }
+
+        .med-name {
+            font-weight: 600;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.88rem;
+        }
+
+        .med-name i { font-size: 0.8rem; color: #777; }
+
+        .med-dose {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #000;
+            margin: 4px 0 8px 22px;
+        }
+
+        .rationale-box {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 10px;
+            margin-left: 22px;
+        }
+
+        .rationale-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rationale-text {
+            font-size: 0.78rem;
+            color: #777;
+            font-family: 'DM Mono', monospace;
+            background: var(--white);
+            padding: 3px 7px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+            display: inline-block;
+        }
+
+        .toggle-icon {
+            transition: transform 0.25s ease;
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        .category-header:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+        .category-card .collapsed + .category-content { display: none; }
+
+        /* ══════════════════════════════
+           WEIGHT CHECKER SCREEN
+        ══════════════════════════════ */
+        #weight-screen {
+            background: var(--bg);
+        }
+
+        .wc-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            gap: 16px;
+            text-align: center;
+        }
+
+        .wc-placeholder-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            background: #edf7ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .wc-placeholder-icon i {
+            font-size: 2rem;
+            color: var(--green);
+        }
+
+        .wc-body h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .wc-body p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            max-width: 240px;
+            line-height: 1.6;
+        }
+
+        .wc-badge {
+            background: #edf7ed;
+            color: var(--green);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        /* ══════════════════════════════
+           WEIGHT CHECKER INPUTS
+        ══════════════════════════════ */
+        .wc-input-section {
+            padding: 20px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .wc-input-section p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+        }
+
+        .wc-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .wc-field label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .wc-field .input-wrapper input[type="date"] {
+            padding: 13px 13px 13px 36px;
+            font-size: 0.95rem;
+            font-family: 'DM Sans', sans-serif;
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fafafa;
+            outline: none;
+            transition: border-color 0.2s;
+            color: var(--text);
+        }
+
+        .wc-field .input-wrapper input[type="date"]:focus {
+            border-color: var(--green);
+            background: var(--white);
+        }
+
+        .wc-today-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: #f4f4f4;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .wc-today-chip i { color: var(--green); font-size: 0.7rem; }
+
+        /* Result Card */
+        #wc-result {
+            display: none;
+            margin: 16px 14px 0;
+        }
+
+        .wc-result-card {
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid #eee;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .wc-result-top {
+            background: #edf7ed;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #d4edda;
+        }
+
+        .wc-result-top .result-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 6px;
+        }
+
+        .wc-result-top .result-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            line-height: 1;
+        }
+
+        .wc-result-top .result-unit {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4CAF50;
+            margin-top: 4px;
+        }
+
+        .wc-result-interpretation {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .wc-result-stats {
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .wc-stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .wc-stat-row .stat-label {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .wc-stat-row .stat-label i { color: var(--green); font-size: 0.75rem; }
+
+        .wc-stat-row .stat-val {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .wc-divider {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 2px 0;
+        }
+
+        .wc-status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .status-good { background: #edf7ed; color: #2e7d32; }
+        .status-low  { background: #fff3e0; color: #e65100; }
+        .status-high { background: #e3f2fd; color: #1565c0; }
+
+        /* Term / Preterm Toggle */
+        .wc-toggle-group {
+            display: flex;
+            background: #f0f2f0;
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .wc-toggle-btn {
+            flex: 1;
+            padding: 10px 0;
+            border: none;
+            border-radius: 7px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-muted);
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+
+        .wc-toggle-btn.active {
+            background: var(--white);
+            color: var(--text);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .wc-toggle-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        /* ══ Pregnancy Calendar extras ══ */
+        .preg-or-divider {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #bbb;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin: -4px 0;
+        }
+
+        .preg-ega-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .preg-ega-sub {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ HOME SCREEN ══ -->
+<div class="screen active" id="home-screen">
+    <div class="home-header">
+        <div class="greeting">Dr. Shivankar's</div>
+        <h1>Clinical Tools</h1>
+        <p>Select an app to get started</p>
+    </div>
+    <div class="home-body">
+        <div class="section-label">Apps</div>
+        <div class="tiles-grid">
+            <div class="app-tile" onclick="navigate('calc-screen')">
+                <div class="tile-icon"><i class="fa-solid fa-calculator"></i></div>
+                <div class="tile-name">Dose Calculator</div>
+                <div class="tile-desc">Pediatric doses by weight</div>
+                <i class="fa-solid fa-chevron-right tile-arrow"></i>
+            </div>
+            <div class="app-tile" onclick="navigate('weight-screen')">
+                <div class="tile-icon"><i class="fa-solid fa-weight-scale"></i></div>
+                <div class="tile-name">Weight Gain Calculator</div>
+                <div class="tile-desc">Daily gain · Term & Preterm</div>
+                <i class="fa-solid fa-chevron-right tile-arrow"></i>
+            </div>
+            <div class="app-tile tile-wide" onclick="navigate('pregnancy-screen')">
+                <div class="tile-icon"><i class="fa-solid fa-baby-carriage"></i></div>
+                <div class="tile-name">Pregnancy Calendar</div>
+                <div class="tile-desc">LMP · EDD · EGA</div>
+                <i class="fa-solid fa-chevron-right tile-arrow"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══ DOSE CALCULATOR SCREEN ══ -->
+<div class="screen" id="calc-screen">
+    <div class="app-header">
+        <div class="back-btn" onclick="navigate('home-screen')">
+            <i class="fa-solid fa-arrow-left"></i>
+        </div>
+        <div class="app-header-info">
+            <h2>Dose Calculator</h2>
+            <span>Pediatric · Weight-based</span>
+        </div>
+    </div>
+
+    <div class="calc-body">
+        <div class="input-section">
+            <p>Enter patient weight to calculate all pediatric doses.</p>
+            <div class="input-group">
+                <label>Patient Weight (kg)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-weight-scale"></i>
+                    <input type="number" id="weightInput" placeholder="e.g., 12.5" step="0.1">
+                </div>
+            </div>
+            <button class="calculate-btn" onclick="calculateDoses()">Calculate All Doses</button>
+        </div>
+
+        <div id="results-area"></div>
+    </div>
+</div>
+
+<!-- ══ WEIGHT CHECKER SCREEN ══ -->
+<div class="screen" id="weight-screen">
+    <div class="app-header">
+        <div class="back-btn" onclick="navigate('home-screen')">
+            <i class="fa-solid fa-arrow-left"></i>
+        </div>
+        <div class="app-header-info">
+            <h2>Weight Gain Calculator</h2>
+            <span>Infant · Daily gain</span>
+        </div>
+    </div>
+
+    <div class="calc-body">
+        <div class="wc-input-section">
+            <p>Calculates average daily weight gain, adjusted for the physiological weight loss period.</p>
+            <div class="wc-fields">
+
+                <div class="wc-field input-group">
+                    <span class="wc-toggle-label">Baby Type</span>
+                    <div class="wc-toggle-group">
+                        <button class="wc-toggle-btn active" id="btn-term" onclick="setType('term')">
+                            Term
+                        </button>
+                        <button class="wc-toggle-btn" id="btn-preterm" onclick="setType('preterm')">
+                            Preterm
+                        </button>
+                    </div>
+                </div>
+
+                <div class="wc-field input-group">
+                    <label>Date of Birth</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <input type="date" id="wc-dob">
+                    </div>
+                </div>
+
+                <div class="wc-field input-group">
+                    <label>Birth Weight (kg)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-baby"></i>
+                        <input type="number" id="wc-birthweight" placeholder="e.g., 2.9" step="0.01">
+                    </div>
+                </div>
+
+                <div class="wc-field input-group">
+                    <label>Current Weight (kg)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-weight-scale"></i>
+                        <input type="number" id="wc-currentweight" placeholder="e.g., 4.2" step="0.01">
+                    </div>
+                    <div class="wc-today-chip">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Weighed today — <span id="wc-today-label"></span>
+                    </div>
+                </div>
+
+            </div>
+            <button class="calculate-btn" onclick="calculateWeightGain()">Calculate Weight Gain</button>
+        </div>
+
+        <div id="wc-result">
+            <div class="wc-result-card">
+                <div class="wc-result-top">
+                    <div class="result-label">Daily Weight Gain</div>
+                    <div class="result-value" id="wc-gain-value">—</div>
+                    <div class="result-unit">grams / day</div>
+                    <div class="wc-result-interpretation" id="wc-interpretation"></div>
+                </div>
+                <div class="wc-result-stats">
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-calendar-days"></i> Date of Birth</span>
+                        <span class="stat-val" id="stat-dob">—</span>
+                    </div>
+                    <div class="wc-divider"></div>
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-moon"></i> Age</span>
+                        <span class="stat-val" id="stat-age">—</span>
+                    </div>
+                    <div class="wc-divider"></div>
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-baby"></i> Birth Weight</span>
+                        <span class="stat-val" id="stat-bw">—</span>
+                    </div>
+                    <div class="wc-divider"></div>
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-arrow-trend-up"></i> Weight Gained</span>
+                        <span class="stat-val" id="stat-gained">—</span>
+                    </div>
+                    <div class="wc-divider"></div>
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-baby-carriage"></i> Type</span>
+                        <span class="stat-val" id="stat-type">—</span>
+                    </div>
+                    <div class="wc-divider"></div>
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-hourglass-half"></i> Effective Days</span>
+                        <span class="stat-val" id="stat-eff-days">—</span>
+                    </div>
+                    <div class="wc-divider"></div>
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-chart-line"></i> Status</span>
+                        <span class="stat-val" id="stat-status">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="height: 40px;"></div>
+    </div>
+</div>
+
+<script>
+    /* ── Navigation ── */
+    function navigate(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    /* ── Dose Calculator Logic ── */
+    function formatNum(num) {
+        if (isNaN(num)) return "N/A";
+        return Math.round(num * 100) / 100;
+    }
+
+    function getBestParacetamolTablet(targetMg) {
+        const options = [
+            { label: "1/4", val: 0.25, size: 500 },
+            { label: "1/3", val: 0.3333, size: 500 },
+            { label: "1/2", val: 0.5, size: 500 },
+            { label: "1", val: 1.0, size: 500 },
+            { label: "1/2", val: 0.5, size: 650 },
+            { label: "1", val: 1.0, size: 650 }
+        ];
+        let best = options[0];
+        let minDiff = Math.abs(targetMg - (options[0].val * options[0].size));
+        options.forEach(opt => {
+            let diff = Math.abs(targetMg - (opt.val * opt.size));
+            if (diff < minDiff) { minDiff = diff; best = opt; }
+        });
+        return `${best.label} of ${best.size}mg tablet`;
+    }
+
+    function getGenericTabletSuggestion(targetMg, tabletSize) {
+        const fractions = [
+            { label: "1/4", val: 0.25 },
+            { label: "1/2", val: 0.5 },
+            { label: "3/4", val: 0.75 },
+            { label: "1", val: 1.0 }
+        ];
+        let best = fractions[0];
+        let minDiff = Math.abs(targetMg - (fractions[0].val * tabletSize));
+        fractions.forEach(frac => {
+            let diff = Math.abs(targetMg - (frac.val * tabletSize));
+            if (diff < minDiff) { minDiff = diff; best = frac; }
+        });
+        return `${best.label} of ${tabletSize}mg tablet`;
+    }
+
+    function calculateDoses() {
+        const weight = parseFloat(document.getElementById('weightInput').value);
+        const resultsArea = document.getElementById('results-area');
+
+        if (!weight || weight <= 0) {
+            alert("Please enter a valid weight in kg.");
+            return;
+        }
+
+        let coldSyrupDose = "N/A";
+        if (weight >= 3 && weight < 4) coldSyrupDose = "4 drops";
+        else if (weight >= 4 && weight < 5) coldSyrupDose = "5 drops";
+        else if (weight >= 5 && weight < 6) coldSyrupDose = "6 drops";
+        else if (weight >= 6 && weight <= 8) coldSyrupDose = "0.4 ml";
+        else if (weight > 8 && weight <= 11) coldSyrupDose = "2.5 ml";
+        else if (weight > 11 && weight <= 13) coldSyrupDose = "3.0 ml";
+        else if (weight > 13 && weight <= 16) coldSyrupDose = "3.5 ml";
+        else if (weight > 16 && weight < 20) coldSyrupDose = "4.0 ml";
+        else if (weight >= 20) coldSyrupDose = "5.0 ml";
+
+        let coughSyrupDose = "N/A";
+        if (weight < 9) coughSyrupDose = "Not Recommended (<9kg)";
+        else if (weight >= 9 && weight <= 12) coughSyrupDose = "2.5 ml";
+        else if (weight > 12 && weight <= 15) coughSyrupDose = "3.0 ml";
+        else if (weight > 15 && weight < 18) coughSyrupDose = "3.5 ml";
+        else if (weight >= 18) coughSyrupDose = "4.0 ml";
+
+        const paraTarget = 15 * weight;
+        const bestParaTablet = getBestParacetamolTablet(paraTarget);
+        const emesetMg = 0.1 * weight;
+        const emesetTabResult = getGenericTabletSuggestion(emesetMg, 4);
+
+        const categories = [
+            {
+                title: "Paracetamol", icon: "fa-capsules",
+                items: [
+                    { name: "Drops (ml)", dose: formatNum((15 * weight) / 100) + " ml", formula: "(15 * weight) / 100" },
+                    { name: "Dolo 120 (ml)", dose: formatNum((15 * 5 * weight) / 120) + " ml", formula: "(15 * 5 * weight) / 120" },
+                    { name: "Dolo 250 (ml)", dose: formatNum((15 * 5 * weight) / 250) + " ml", formula: "(15 * 5 * weight) / 250" },
+                    { name: "Fepanil 500 (ml)", dose: formatNum((15 * 5 * weight) / 500) + " ml", formula: "(15 * 5 * weight) / 500" },
+                    { name: "Tablet Suggestion", dose: bestParaTablet, formula: `Target = ${formatNum(paraTarget)}mg (15mg * weight)` }
+                ]
+            },
+            {
+                title: "Cold & Cough Syrup", icon: "fa-snowflake",
+                items: [
+                    { name: "Cold Syrup", dose: coldSyrupDose, formula: "Weight-based Chart" },
+                    { name: "Cough Syrup", dose: coughSyrupDose, formula: "Weight-based Chart" },
+                    { name: "Syrup Phenergan", dose: formatNum((0.3 * 5 * weight) / 5) + " ml", formula: "(0.3 * 5 * weight) / 5" }
+                ]
+            },
+            {
+                title: "Fepanil-M", icon: "fa-prescription-bottle-medical",
+                items: [
+                    { name: "Fepanil-M 50mg (ml)", dose: formatNum((13 * weight * 5) / 120) + " ml", formula: "(13 * weight * 5) / 120" },
+                    { name: "Fepanil-M 100mg (ml)", dose: formatNum((13 * weight * 5) / 250) + " ml", formula: "(13 * weight * 5) / 250" }
+                ]
+            },
+            {
+                title: "Amoxyclav", icon: "fa-bacteria",
+                items: [
+                    { name: "Megacv 80mg drops (ml)", dose: formatNum(((20 * weight) / 80) / 3) + " ml", formula: "(((20 * weight) / 80) / 3)" },
+                    { name: "Fightox 228mg (ml)", dose: formatNum((15 * 5 * weight) / 228) + " ml", formula: "(15 * 5 * weight) / 228" },
+                    { name: "Augmentin 457mg (ml)", dose: formatNum((15 * 5 * weight) / 400) + " ml", formula: "(15 * 5 * weight) / 400" }
+                ]
+            },
+            {
+                title: "Azithromycin", icon: "fa-tablets",
+                items: [
+                    { name: "Azithral 100mg (ml)", dose: formatNum((10 * 5 * weight) / 100) + " ml", formula: "(10 * 5 * weight) / 100" },
+                    { name: "Azithral 200mg (ml)", dose: formatNum((10 * 5 * weight) / 200) + " ml", formula: "(10 * 5 * weight) / 200" }
+                ]
+            },
+            {
+                title: "Vomiting", icon: "fa-face-dizzy",
+                items: [
+                    { name: "Drops Domstal Baby (ml)", dose: formatNum((0.4 * weight) / 10) + " ml", formula: "(0.4 * weight) / 10" },
+                    { name: "Syrup Emeset (ml)", dose: formatNum((0.1 * 5 * weight) / 2) + " ml", formula: "(0.1 * 5 * weight) / 2" },
+                    { name: "Syrup Domstal (ml)", dose: formatNum((0.3 * 5 * weight) / 5) + " ml", formula: "(0.3 * 5 * weight) / 5" },
+                    { name: "Tablet Emeset (4mg)", dose: emesetTabResult, formula: "Target = (0.1 * weight). Closest fraction of 4mg tab." }
+                ]
+            },
+            {
+                title: "Cefixime", icon: "fa-vial",
+                items: [
+                    { name: "Syrup Cefi 50mg (ml)", dose: formatNum((25 * weight) / 50) + " ml", formula: "(25 * weight) / 50" },
+                    { name: "Syrup Ziprox 100mg (ml)", dose: formatNum((25 * weight) / 100) + " ml", formula: "(25 * weight) / 100" },
+                    { name: "Drops Monocef (25mg/1ml)", dose: formatNum((5 * weight) / 25) + " ml", formula: "(5 * weight) / 25" }
+                ]
+            },
+            {
+                title: "Hicope", icon: "fa-droplet",
+                items: [
+                    { name: "Formulation 10 (ml)", dose: formatNum((0.5 * 5 * weight) / 10) + " ml", formula: "(0.5 * 5 * weight) / 10" }
+                ]
+            },
+            {
+                title: "Metronidazole", icon: "fa-bug",
+                items: [
+                    { name: "Syrup Metrogyl 200mg (ml)", dose: formatNum((10 * 5 * weight) / 200) + " ml", formula: "(10 * 5 * weight) / 200" }
+                ]
+            },
+            {
+                title: "Ranitidine", icon: "fa-fire",
+                items: [
+                    { name: "Syrup Ranor (ml)", dose: formatNum((3 * 5 * weight) / 75) + " ml", formula: "(3 * 5 * weight) / 75" }
+                ]
+            },
+            {
+                title: "Acyclovir", icon: "fa-virus",
+                items: [
+                    { name: "Syrup Acyclovir (400mg/5ml)", dose: formatNum((20 * 5 * weight) / 400) + " ml", formula: "(20 * 5 * weight) / 400" }
+                ]
+            }
+        ];
+
+        resultsArea.innerHTML = "";
+        resultsArea.style.display = "block";
+
+        categories.forEach(cat => {
+            const card = document.createElement('div');
+            card.className = 'category-card';
+
+            let itemsHtml = cat.items.map(item => `
+                <div class="med-item">
+                    <div class="med-name"><i class="fa-solid fa-flask"></i> ${item.name}</div>
+                    <div class="med-dose">${item.dose}</div>
+                    <div class="rationale-box">
+                        <div class="rationale-title"><i class="fa-solid fa-circle-info"></i> Rationale</div>
+                        <div class="rationale-text">${item.formula}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            card.innerHTML = `
+                <div class="category-header collapsed" onclick="toggleCategory(this)">
+                    <div class="category-title">
+                        <i class="fa-solid ${cat.icon}"></i> ${cat.title}
+                    </div>
+                    <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="category-content">${itemsHtml}</div>
+            `;
+            resultsArea.appendChild(card);
+        });
+
+        resultsArea.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.toggleCategory = function(header) {
+        if (!header || !header.classList) return;
+        header.classList.toggle('collapsed');
+    }
+
+    /* ── Weight Checker Logic ── */
+    window.addEventListener('DOMContentLoaded', function() {
+        const today = new Date();
+        const label = today.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        const el = document.getElementById('wc-today-label');
+        if (el) el.textContent = label;
+    });
+
+    let babyType = 'term';
+
+    function setType(type) {
+        babyType = type;
+        document.getElementById('btn-term').classList.toggle('active', type === 'term');
+        document.getElementById('btn-preterm').classList.toggle('active', type === 'preterm');
+    }
+
+    function calculateWeightGain() {
+        const dobVal = document.getElementById('wc-dob').value;
+        const birthWt = parseFloat(document.getElementById('wc-birthweight').value);
+        const currentWt = parseFloat(document.getElementById('wc-currentweight').value);
+
+        if (!dobVal) { alert("Please enter the date of birth."); return; }
+        if (!birthWt || birthWt <= 0) { alert("Please enter a valid birth weight."); return; }
+        if (!currentWt || currentWt <= 0) { alert("Please enter a valid current weight."); return; }
+
+        const dob = new Date(dobVal);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        dob.setHours(0, 0, 0, 0);
+
+        if (dob > today) { alert("Date of birth cannot be in the future."); return; }
+
+        const msPerDay = 1000 * 60 * 60 * 24;
+        const totalDays = Math.round((today - dob) / msPerDay);
+
+        if (totalDays === 0) { alert("Infant was born today — no days to calculate gain over."); return; }
+
+        // Subtract the physiological weight loss period
+        const excludedDays = babyType === 'term' ? 7 : 14;
+        const effectiveDays = Math.max(totalDays - excludedDays, 1);
+
+        const birthWtG = birthWt * 1000;
+        const currentWtG = currentWt * 1000;
+        const gained = currentWtG - birthWtG;
+        const gainPerDay = gained / effectiveDays;
+
+        const weeks = Math.floor(totalDays / 7);
+        const remDays = totalDays % 7;
+        let ageStr = "";
+        if (weeks > 0) ageStr += weeks + "w ";
+        ageStr += remDays + "d (" + totalDays + " days)";
+
+        const typeLabel = babyType === 'term' ? 'Term (−7 days)' : 'Preterm (−14 days)';
+
+        let statusHtml = "";
+        let interpText = "";
+        if (gainPerDay < 15) {
+            statusHtml = '<span class="wc-status-badge status-low">Below expected</span>';
+            interpText = "Gain is below typical range (20–30 g/day)";
+        } else if (gainPerDay <= 35) {
+            statusHtml = '<span class="wc-status-badge status-good">Normal</span>';
+            interpText = "Gain is within typical range (20–30 g/day)";
+        } else {
+            statusHtml = '<span class="wc-status-badge status-high">Above average</span>';
+            interpText = "Gain is above typical range (20–30 g/day)";
+        }
+
+        document.getElementById('wc-gain-value').textContent = Math.round(gainPerDay * 10) / 10;
+        document.getElementById('wc-interpretation').textContent = interpText;
+        document.getElementById('stat-dob').textContent = dob.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        document.getElementById('stat-age').textContent = ageStr;
+        document.getElementById('stat-bw').textContent = birthWt + " kg (" + birthWtG + " g)";
+        document.getElementById('stat-gained').textContent = (gained >= 0 ? "+" : "") + gained + " g";
+        document.getElementById('stat-status').innerHTML = statusHtml;
+        document.getElementById('stat-type').textContent = typeLabel;
+        document.getElementById('stat-eff-days').textContent = effectiveDays + " days";
+
+        const resultEl = document.getElementById('wc-result');
+        resultEl.style.display = 'block';
+        resultEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ── Pregnancy Calendar Logic ── */
+    function calculatePregnancy() {
+        const lmpVal = document.getElementById('preg-lmp').value;
+        const eddVal = document.getElementById('preg-edd').value;
+        const egaWeeksVal = document.getElementById('preg-ega-input-weeks').value;
+        const egaDaysVal  = document.getElementById('preg-ega-input-days').value;
+
+        const msPerDay = 1000 * 60 * 60 * 24;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const filled = [lmpVal, eddVal, (egaWeeksVal !== '')].filter(Boolean).length;
+        if (!lmpVal && !eddVal && egaWeeksVal === '') {
+            alert("Please enter at least one value: LMP, EDD, or EGA."); return;
+        }
+
+        let lmp, edd;
+
+        if (lmpVal) {
+            lmp = new Date(lmpVal);
+            lmp.setHours(0, 0, 0, 0);
+            if (lmp > today) { alert("LMP cannot be in the future."); return; }
+            edd = new Date(lmp);
+            edd.setDate(edd.getDate() + 280);
+        } else if (eddVal) {
+            edd = new Date(eddVal);
+            edd.setHours(0, 0, 0, 0);
+            lmp = new Date(edd);
+            lmp.setDate(lmp.getDate() - 280);
+        } else if (egaWeeksVal !== '') {
+            const weeks = parseInt(egaWeeksVal) || 0;
+            const days  = parseInt(egaDaysVal)  || 0;
+            const totalDaysFromEGA = weeks * 7 + days;
+            lmp = new Date(today);
+            lmp.setDate(lmp.getDate() - totalDaysFromEGA);
+            edd = new Date(lmp);
+            edd.setDate(edd.getDate() + 280);
+        }
+
+        // EGA from today
+        const totalDays = Math.round((today - lmp) / msPerDay);
+        const egaWeeks = Math.floor(totalDays / 7);
+        const egaDays  = totalDays % 7;
+
+        // Days remaining
+        const remaining = Math.round((edd - today) / msPerDay);
+        const remainingStr = remaining > 0
+            ? remaining + " days to go"
+            : remaining === 0 ? "Due today!"
+            : Math.abs(remaining) + " days overdue";
+
+        // Trimester
+        let trimester = "";
+        if (egaWeeks < 13) trimester = "1st Trimester";
+        else if (egaWeeks < 27) trimester = "2nd Trimester";
+        else trimester = "3rd Trimester";
+
+        // Populate result
+        document.getElementById('preg-res-ega-weeks').textContent = egaWeeks + "w " + egaDays + "d";
+        document.getElementById('preg-res-ega-days').textContent = totalDays + " days total";
+        document.getElementById('preg-stat-lmp').textContent = lmp.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        document.getElementById('preg-stat-edd').textContent = edd.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        document.getElementById('preg-stat-remaining').textContent = remainingStr;
+        document.getElementById('preg-stat-trimester').textContent = trimester;
+
+        const resultEl = document.getElementById('preg-result');
+        resultEl.style.display = 'block';
+        resultEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearPregnancyInputs(except) {
+        if (except !== 'lmp') document.getElementById('preg-lmp').value = '';
+        if (except !== 'edd') document.getElementById('preg-edd').value = '';
+        if (except !== 'ega') {
+            document.getElementById('preg-ega-input-weeks').value = '';
+            document.getElementById('preg-ega-input-days').value  = '';
+        }
+        document.getElementById('preg-result').style.display = 'none';
+    }
+</script>
+
+
+<!-- ══ PREGNANCY CALENDAR SCREEN ══ -->
+<div class="screen" id="pregnancy-screen">
+    <div class="app-header">
+        <div class="back-btn" onclick="navigate('home-screen')">
+            <i class="fa-solid fa-arrow-left"></i>
+        </div>
+        <div class="app-header-info">
+            <h2>Pregnancy Calendar</h2>
+            <span>LMP · EDD · EGA</span>
+        </div>
+    </div>
+
+    <div class="calc-body">
+        <div class="wc-input-section">
+            <p>Enter any one value — LMP, EDD, or EGA — and the rest will be calculated automatically.</p>
+            <div class="wc-fields">
+
+                <div class="wc-field input-group">
+                    <label>Last Menstrual Period (LMP)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <input type="date" id="preg-lmp" oninput="clearPregnancyInputs('lmp')">
+                    </div>
+                </div>
+
+                <div class="preg-or-divider">— or —</div>
+
+                <div class="wc-field input-group">
+                    <label>Est. Due Date (EDD)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <input type="date" id="preg-edd" oninput="clearPregnancyInputs('edd')">
+                    </div>
+                </div>
+
+                <div class="preg-or-divider">— or —</div>
+
+                <div class="wc-field input-group">
+                    <label>Gestational Age (EGA) — as of today</label>
+                    <div class="preg-ega-row">
+                        <div class="input-wrapper preg-ega-sub">
+                            <i class="fa-solid fa-w"></i>
+                            <input type="number" id="preg-ega-input-weeks" placeholder="Weeks" min="0" max="45" step="1" oninput="clearPregnancyInputs('ega')">
+                        </div>
+                        <div class="input-wrapper preg-ega-sub">
+                            <i class="fa-solid fa-d"></i>
+                            <input type="number" id="preg-ega-input-days" placeholder="Days" min="0" max="6" step="1" oninput="clearPregnancyInputs('ega')">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <button class="calculate-btn" onclick="calculatePregnancy()">Calculate</button>
+        </div>
+
+        <div id="preg-result" style="display:none; margin: 16px 14px 0;">
+            <div class="wc-result-card">
+                <div class="wc-result-top">
+                    <div class="result-label">Gestational Age (EGA)</div>
+                    <div class="result-value" id="preg-res-ega-weeks">—</div>
+                    <div class="result-unit" id="preg-res-ega-days"></div>
+                </div>
+                <div class="wc-result-stats">
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-calendar-days"></i> LMP Date</span>
+                        <span class="stat-val" id="preg-stat-lmp">—</span>
+                    </div>
+                    <div class="wc-divider"></div>
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-calendar-check"></i> Est. Due Date (EDD)</span>
+                        <span class="stat-val" id="preg-stat-edd">—</span>
+                    </div>
+                    <div class="wc-divider"></div>
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-hourglass-half"></i> Days Until EDD</span>
+                        <span class="stat-val" id="preg-stat-remaining">—</span>
+                    </div>
+                    <div class="wc-divider"></div>
+                    <div class="wc-stat-row">
+                        <span class="stat-label"><i class="fa-solid fa-circle-half-stroke"></i> Trimester</span>
+                        <span class="stat-val" id="preg-stat-trimester">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="height:40px;"></div>
+    </div>
+</div>
+
+</body>
+</html>
